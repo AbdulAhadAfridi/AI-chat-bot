@@ -1,8 +1,7 @@
-from agents import Agent, Runner,OpenAIChatCompletionsModel, RunConfig 
+from agents import Agent, Runner,OpenAIChatCompletionsModel, RunConfig, AsyncOpenAI
 
 import os
 from dotenv import load_dotenv
-from openai import AsyncOpenAI
 import chainlit as cl
 
 
@@ -63,7 +62,7 @@ async def main(message: cl.Message):
 
     )
     async for event in result.stream_events():
-        if event.type == "raw_response_event" and isinstance(event.data, ResponseTextDeltaEvent):
+        if event.type == "raw_response_event" and isinstance(event.data, ResponseTextDeltaEvent): # type: ignore
             await msg.stream_token(event.data.delta)
 
     history.append({"role": "assistant", "content": result.final_output})
