@@ -1,6 +1,5 @@
 from agents import Agent, Runner,OpenAIChatCompletionsModel, RunConfig 
 
-from openai.types.responses import ResponseTextDeltaEvent
 import os
 from dotenv import load_dotenv
 from openai import AsyncOpenAI
